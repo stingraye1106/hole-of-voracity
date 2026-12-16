@@ -1,7 +1,8 @@
+using Stingraye.HOV.Core.ValueWrappers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Stingraye.HOV
+namespace Stingraye.HOV.Input
 {
     public class PlayerInputHandler : MonoBehaviour
     {
@@ -11,8 +12,7 @@ namespace Stingraye.HOV
         
         // Extracting the output after handling it.
         // Publicly accessible movement input
-        // TODO: ScriptableObject implementation instead
-        public Vector2 MoveInput { get; private set; }
+        [SerializeField] private Vector2ValueWrapper _moveInputVariable;
 
         private void OnEnable()
         {
@@ -31,8 +31,7 @@ namespace Stingraye.HOV
 
         private void ProcessMovementInput()
         {
-            // TODO: Write the vector2 float into a scriptable object that holds a vector2 value.
-            MoveInput = _movementInputActionReference.action.ReadValue<Vector2>();
+            _moveInputVariable.Value = _movementInputActionReference.action.ReadValue<Vector2>();
         }
     }
 }
