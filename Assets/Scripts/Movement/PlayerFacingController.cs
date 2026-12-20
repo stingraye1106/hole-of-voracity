@@ -1,3 +1,4 @@
+using Stingraye.HOV.Core.ValueWrappers;
 using UnityEngine;
 
 namespace Stingraye.HOV.Movement
@@ -7,11 +8,12 @@ namespace Stingraye.HOV.Movement
         [Header("References")]
         [SerializeField] private Transform _playerTransform;
 
+        [Header("Input")] 
+        [SerializeField] private Vector3ValueWrapper _movementDirectionVariable;
+        
         [Header("Rotation Settings")]
         // TODO: Player movement settings scriptable object
         [SerializeField] private float _rotationSpeed = 10f;
-        
-        private Vector3 _movementDirection;
         
         private void Update()
         {
@@ -21,15 +23,26 @@ namespace Stingraye.HOV.Movement
         private void RotateTowardsMovement()
         {
             if (_playerTransform == null)
+            {
+                Debug.LogError("[PlayerFacingController] No player transform assigned.");
                 return;
+            }
 
+            if (_movementDirectionVariable == null)
+            {
+                Debug.LogError("[PlayerFacingController] No movement direction variable assigned.");
+                return;
+            }
+            
+            var movementDirection = _movementDirectionVariable.Value;
+            
             // Ignore movement input when standing still.
-            if (_movementDirection.sqrMagnitude < 0.001f)
+            if (movementDirection.sqrMagnitude < 0.001f)
                 return;
 
             // Calculate target rotation.
             Quaternion targetRotation = Quaternion.LookRotation(
-                _movementDirection,
+                movementDirection,
                 Vector3.up
             );
 
@@ -39,11 +52,6 @@ namespace Stingraye.HOV.Movement
                 targetRotation,
                 _rotationSpeed * Time.deltaTime
             );
-        }
-        
-        public void SetMovementDirection(Vector3 direction)
-        {
-            _movementDirection = direction;
         }
     }
 }

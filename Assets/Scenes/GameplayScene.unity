@@ -276,6 +276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stingraye.HOV.Movement.PlayerFacingController
   _playerTransform: {fileID: 2032537329}
+  _movementDirectionVariable: {fileID: 11400000, guid: 5e396c01f822f7a4cbe97fead836adab, type: 2}
   _rotationSpeed: 10
 --- !u!1 &330585543
 GameObject:
@@ -733,8 +734,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stingraye.HOV.PlayerMovement
   _playerTransform: {fileID: 2032537329}
-  _facingController: {fileID: 266714475}
   _moveInputVariable: {fileID: 11400000, guid: 464b2f006e0c29646b0c1dd875a85ce2, type: 2}
+  _movementDirectionVariable: {fileID: 11400000, guid: 5e396c01f822f7a4cbe97fead836adab, type: 2}
   _moveSpeed: 5
 --- !u!1 &711660019
 GameObject:
