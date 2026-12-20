@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Stingraye.HOV.Movement
 {
-    public class PlayerMovement : MonoBehaviour, IMovement
+    public class PlayerMovementController : MonoBehaviour, IMovement
     {
         [Header("References")] 
         [SerializeField] private Transform _playerTransform;
