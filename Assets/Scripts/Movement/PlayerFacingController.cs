@@ -12,8 +12,7 @@ namespace Stingraye.HOV.Movement
         [SerializeField] private Vector3ValueWrapper _movementDirectionVariable;
         
         [Header("Rotation Settings")]
-        // TODO: Player movement settings scriptable object
-        [SerializeField] private float _rotationSpeed = 10f;
+        [SerializeField] private PlayerMovementSettings _playerMovementSettings;
         
         private void Update()
         {
@@ -34,6 +33,12 @@ namespace Stingraye.HOV.Movement
                 return;
             }
             
+            if (_playerMovementSettings == null)
+            {
+                Debug.LogError("[PlayerFacingController] No player movement settings assigned.");
+                return;
+            }
+            
             var movementDirection = _movementDirectionVariable.Value;
             
             // Ignore movement input when standing still.
@@ -50,7 +55,7 @@ namespace Stingraye.HOV.Movement
             _playerTransform.rotation = Quaternion.Slerp(
                 _playerTransform.rotation,
                 targetRotation,
-                _rotationSpeed * Time.deltaTime
+                _playerMovementSettings.RotationSpeed * Time.deltaTime
             );
         }
     }
