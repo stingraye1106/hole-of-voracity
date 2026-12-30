@@ -4,7 +4,7 @@ namespace Stingraye.HOV.Visuals
 {
     public class HoleVisualController : MonoBehaviour
     {
-        private const float INTERIOR_OFFSET = 0.001f;
+        private const float INTERIOR_OFFSET = 0.0005f;
         
         [Header("Geometry")]
         [SerializeField, Min(0.01f)] private float _radius = 0.5f;
@@ -21,12 +21,14 @@ namespace Stingraye.HOV.Visuals
         private MeshFilter _interiorMeshFilter;
         private Mesh _wallMesh;
         private Mesh _interiorMesh;
+        private float _meshBaseRadius;
 
         public float Radius => _radius;
 
         private void Awake()
         {
             Initialize();
+            _meshBaseRadius = _radius;
             Rebuild();
         }
 
@@ -68,11 +70,14 @@ namespace Stingraye.HOV.Visuals
 
             return child;
         }
-
+        
         public void SetRadius(float radius)
         {
             _radius = Mathf.Max(0.01f, radius);
-            Rebuild();
+            var scale = _radius / _meshBaseRadius;
+            var scaleVector = Vector3.one * scale;
+            _wallMeshFilter.transform.localScale = scaleVector;
+            _interiorMeshFilter.transform.localScale = scaleVector;
         }
 
         public void Rebuild()
