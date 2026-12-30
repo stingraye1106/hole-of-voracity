@@ -19,8 +19,7 @@ namespace Stingraye.HOV.Movement
         [SerializeField] private Vector3ValueWrapper _movementDirectionVariable;
 
         [Header("Movement Settings")] 
-        // TODO: Add dedicated movement settings scriptable object to serve as a singular source of truth for player movement
-        [SerializeField] private float _moveSpeed = 5f;
+        [SerializeField] private PlayerMovementSettings _playerMovementSettings;
 
         private void Update()
         {
@@ -43,12 +42,18 @@ namespace Stingraye.HOV.Movement
                 return;
             }
             
+            if (_playerMovementSettings == null)
+            {
+                Debug.LogError("[PlayerMovement] No player movement settings configured.");
+                return;
+            }
+            
             // Processing of movement
             var input = _moveInputVariable.Value;
             var movementDirection = new Vector3(input.x, 0, input.y).normalized;
             
             // Apply movement
-            _playerTransform.Translate(movementDirection * (_moveSpeed * Time.deltaTime), Space.World);
+            _playerTransform.Translate(movementDirection * (_playerMovementSettings.MoveSpeed * Time.deltaTime), Space.World);
 
             // Processing of movement direction to be used for other components
             if (_movementDirectionVariable == null)
