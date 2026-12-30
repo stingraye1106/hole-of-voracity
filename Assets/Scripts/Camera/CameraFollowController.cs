@@ -7,11 +7,9 @@ namespace Stingraye.HOV.Camera
         [Header("References")]
         [SerializeField] private Transform _playerTransform;
         [SerializeField] private Transform _cameraTransform;
-
-        // TODO: Camera settings = separate scriptable object for source of truth config
+        
         [Header("Follow Settings")]
-        [SerializeField] private Vector3 _offset = new Vector3(0f, 10f, -7f);
-        [SerializeField] private float _smoothTime = 0.2f;
+        [SerializeField] private CameraFollowSettings _cameraFollowSettings;
         
         private Vector3 _currentVelocity;
         private Quaternion _initialRotation;
@@ -46,13 +44,19 @@ namespace Stingraye.HOV.Camera
                 return;
             }
             
-            Vector3 targetPosition = _playerTransform.position + _offset;
+            if (_cameraFollowSettings == null)
+            {
+                Debug.LogError("[CameraFollowController] No camera follow settings assigned.");
+                return;
+            }
+            
+            Vector3 targetPosition = _playerTransform.position + _cameraFollowSettings.CameraOffset;
 
             _cameraTransform.position = Vector3.SmoothDamp(
                 _cameraTransform.position,
                 targetPosition,
                 ref _currentVelocity,
-                _smoothTime
+                _cameraFollowSettings.SmoothTime
             );
 
             _cameraTransform.rotation = _initialRotation;

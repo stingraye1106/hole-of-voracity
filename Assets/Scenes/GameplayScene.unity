@@ -980,8 +980,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stingraye.HOV.Camera.CameraFollowController
   _playerTransform: {fileID: 2032537329}
   _cameraTransform: {fileID: 330585546}
-  _offset: {x: 0, y: 10, z: -7}
-  _smoothTime: 0.2
+  _cameraFollowSettings: {fileID: 11400000, guid: 333e3dfc5208e29469456ccaa9d5ec8f, type: 2}
 --- !u!1 &1954919881
 GameObject:
   m_ObjectHideFlags: 0
