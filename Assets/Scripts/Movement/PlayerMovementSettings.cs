@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Stingraye.HOV
+namespace Stingraye.HOV.Movement
 {
     [CreateAssetMenu(fileName = "PlayerMovementSettings", menuName = "Scriptable Objects/Movement/PlayerMovementSettings")]
     public class PlayerMovementSettings : ScriptableObject
